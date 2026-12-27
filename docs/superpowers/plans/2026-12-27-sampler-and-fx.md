@@ -197,6 +197,8 @@ test("a damaged pattern entry is ignored", () => {
 - [ ] **Step 5: Add an e2e test** with a seeded old project: no `sampler`, rows for channels 1 to 3, steps on 1 and 4. Play one bar: `channel-trigger` arrives for 1 and never for 4, and neither JSON file has changed on disk.
 - [ ] **Step 6: Run** `npm run test:unit` plus that spec, `sequencer-play-projector-messages` and `sequencer-switch-track-while-playing`. Expected: PASS.
 - [ ] **Step 7: Commit** `fix(sequencer): ignore steps whose channel no longer exists`
+- [ ] **Step 8: Write a failing e2e test for a hidden dashboard.** Channel 1 on steps 0, 4, 8 and 12. Launched with hidden windows, one bar must deliver four `channel-trigger` messages. Expected: FAIL. `Tone.Draw` runs on animation frames, a hidden window got 9 of them in 6.5 seconds, and Tone drops any callback more than 250 ms late.
+- [ ] **Step 9: Replace `Tone.Draw.schedule`** in the step callback with a timer aimed at the same audio time: `setTimeout(fire, Math.max(0, (time - Tone.immediate()) * 1000))`. Keep the `runId` check inside `fire`, so Stop still cancels pending triggers. Run the spec again. Expected: PASS. Then commit `fix(sequencer): keep visuals firing while the dashboard is hidden`
 
 ### Task 4: One voice per hit
 

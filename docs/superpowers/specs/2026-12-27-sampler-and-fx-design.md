@@ -39,6 +39,7 @@ ALL CHANNELS      Master -----o-
 10. Stop, a track change and a set change fade all sound out within about a third of a second.
 11. Mute silences the sequencer, as now. Preview always sounds, even when muted or stopped.
 12. Space still plays and stops after you have used a slider or a menu in the panel.
+13. Visuals keep triggering when the dashboard window is minimised or hidden. Today they mostly stop: found on 27 December 2026 while recording the Veyron demo.
 
 ## Not in this version
 
